@@ -25,7 +25,7 @@ exec(chr(10).join([
   '            key=base64.b64encode(os.urandom(16)).decode(); crlf=chr(13)+chr(10)',
   '            req=crlf.join(["GET /ws/btcusdt@aggTrade HTTP/1.1","Host: fstream.binance.com","Upgrade: websocket","Connection: Upgrade","Sec-WebSocket-Key: "+key,"Sec-WebSocket-Version: 13","",""])' ,
   '            sock.sendall(req.encode()); buf=b""',
-  '            while (crlf+crlf).encode() not in buf: buf+=sock.recv(4096)',
+  '            while (crlf+crlf).encode() not in buf: buf+=sock.recv(1)',
   '            if b" 101" not in buf.split(crlf.encode())[0]: raise ConnectionError(buf[:200].decode(errors="ignore"))',
   '            S["ws_error"]=None; frag=b""',
   '            while True:',
